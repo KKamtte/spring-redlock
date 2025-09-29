@@ -1,0 +1,46 @@
+version: '3'
+
+name: spring-redlock
+
+services:
+  # Redis 5대 (각각 독립 실행)
+  redis1:
+    image: redis:8.0
+    container_name: redis1
+    ports:
+      - "63791:6379"
+
+  redis2:
+    image: redis:8.0
+    container_name: redis2
+    ports:
+      - "63792:6379"
+
+  redis3:
+    image: redis:8.0
+    container_name: redis3
+    ports:
+      - "63793:6379"
+
+  redis4:
+    image: redis:8.0
+    container_name: redis4
+    ports:
+      - "63794:6379"
+
+  redis5:
+    image: redis:8.0
+    container_name: redis5
+    ports:
+      - "63795:6379"
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-redlock
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: redlock
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user
+    ports:
+      - '63790:3306'
