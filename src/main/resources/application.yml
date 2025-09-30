@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: spring-redlock
+  redis:
+    nodes: localhost:63791,localhost:63792,localhost:63793,localhost:63794,localhost:63795
+
+server:
+  port: 8080
+
+
+logging:
+  level:
+    com.example.demo: DEBUG
